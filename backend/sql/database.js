@@ -4,19 +4,19 @@ const pool = mysql.createPool({
     host: '127.0.0.1',
     user: 'root',
     password: '',
-    database: 'exampledb',
+    database: 'autok',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
 
 //!SQL Queries
-async function selectall() {
-    const query = 'SELECT * FROM exampletable;';
+async function selectJarmuvek() {
+    const query = 'SELECT * FROM vehicles;';
     const [rows] = await pool.execute(query);
     return rows;
 }
 //!Export
 module.exports = {
-    selectall
+    selectJarmuvek
 };
